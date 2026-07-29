@@ -1,10 +1,10 @@
-# 📚 Library Management System
+# Library Management System
 
 > A full-stack Library Management System built with **FastAPI** (Python) backend and a **Vanilla JS/HTML/CSS** frontend. Supports dual database modes — local **SQLite** for instant dev setup or cloud **PostgreSQL (Supabase)** for production.
 
 ---
 
-## 📋 Table of Contents
+## Table of Contents
 
 - [Features](#-features)
 - [Tech Stack](#-tech-stack)
@@ -20,7 +20,7 @@
 
 ---
 
-## ✨ Features
+## Features
 
 | Feature | Librarian | Member |
 |---|---|---|
@@ -39,7 +39,7 @@
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 ### Backend
 | Layer | Technology |
@@ -63,7 +63,7 @@
 
 ---
 
-## 🏗 Architecture Diagram
+## Architecture Diagram
 
 ```mermaid
 graph TB
@@ -103,7 +103,7 @@ graph TB
 
 ---
 
-## 🗄 Database Diagram
+## Database Diagram
 
 ```mermaid
 erDiagram
@@ -176,7 +176,7 @@ erDiagram
 
 ---
 
-## 🔄 Sequence Diagrams
+## Sequence Diagrams
 
 ### 1. User Login Flow
 
@@ -320,7 +320,7 @@ sequenceDiagram
 
 ---
 
-## 📡 API Reference
+## API Reference
 
 ### Authentication — `/api/auth`
 
@@ -375,17 +375,13 @@ sequenceDiagram
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 library management system/
 ├── .env                          # Local environment variables (git-ignored)
 ├── .gitignore
 ├── requirements.txt              # Python dependencies
-├── run_server.bat                # Windows quick-start script
-├── run_server.ps1                # PowerShell quick-start script
-├── supabase_schema.sql           # Manual SQL schema for Supabase setup
-├── supabase_setup_tutorial.md    # Step-by-step Supabase guide
 │
 ├── backend/
 │   ├── .env.example              # Environment variable template
@@ -414,7 +410,7 @@ library management system/
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -470,7 +466,7 @@ DEFAULT_BORROW_DAYS=14
 
 ---
 
-## 🔑 Default Credentials
+## Default Credentials
 
 The server auto-seeds these accounts on first startup:
 
@@ -480,11 +476,11 @@ The server auto-seeds these accounts on first startup:
 | **Member** | member@library.com | member | `mem123` |
 | **Member** | rahul@library.com | rahul | `mem123` |
 
-> ⚠️ Change default passwords in production.
+> Change default passwords in production.
 
 ---
 
-## ⚙️ Environment Variables
+## Environment Variables
 
 All configuration is in `.env` (or `backend/.env`). A full template is at [`backend/.env.example`](backend/.env.example).
 
@@ -501,7 +497,7 @@ All configuration is in `.env` (or `backend/.env`). A full template is at [`back
 
 ---
 
-## 💰 Fine Calculation Logic
+## Fine Calculation Logic
 
 Fines are **dynamically calculated** while a book is still borrowed, and **frozen at return time**.
 
@@ -520,7 +516,7 @@ where days_overdue = return_date (or today) − due_date
 
 ---
 
-## 🔐 Security Notes
+## Security Notes
 
 - Passwords are hashed using **bcrypt** (cost factor 12) — never stored in plain text
 - All protected endpoints require a valid **Bearer JWT** in the `Authorization` header
@@ -530,7 +526,7 @@ where days_overdue = return_date (or today) − due_date
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 1. Fork the repository
 2. Create a feature branch: `git checkout -b feature/my-feature`
@@ -539,6 +535,6 @@ where days_overdue = return_date (or today) − due_date
 
 ---
 
-## 📄 License
+## License
 
 This project is provided for educational purposes. Feel free to use and adapt it.
