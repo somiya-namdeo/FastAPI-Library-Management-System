@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================================================================
+         NAVIGATION HEADER
+         ========================================================================= -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo-area" id="nav-logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+                <span class="logo-text">Library Management System</span>
+            </div>
+
+            <nav class="nav-links">
+                <a href="#" class="nav-link active" data-target="home">Home</a>
+                <a href="#" class="nav-link" data-target="books">Books</a>
+                <a href="#" class="nav-link" id="nav-borrow-link" data-target="borrow">Borrow Records</a>
+                <a href="#" class="nav-link" id="nav-reports-link" data-target="reports">Reports</a>
+                <a href="#" class="nav-link" data-target="about">About</a>
+            </nav>
+
+            <div class="header-actions">
+                <!-- Notifications Bell -->
+                <div class="notification-bell-container" id="notif-bell" style="display: none;">
+                    <button class="icon-btn" title="View Notifications">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        <span class="bell-badge" id="notif-badge">0</span>
+                    </button>
+                </div>
+
+                <!-- User profile / Login -->
+                <div id="auth-btn-area">
+                    <button class="login-btn" id="btn-show-login">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <span>Login</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-main-content">
+        <!-- Toast Notification Container -->
+        <div id="toast-container" class="toast-container"></div>
+
+        <!-- =========================================================================
+             HOME VIEW
+             ========================================================================= -->
+        <section id="view-home" class="view-section active-view">
+            <div class="hero-section animate-fade-in">
+                <div class="hero-icon-wrapper">
+                    <!-- Overlapping Stacked Books Icon -->
+                    <div class="stack-books">
+                        <div class="book-layer layer-1"></div>
+                        <div class="book-layer layer-2"></div>
+                        <div class="book-layer layer-3"></div>
+                    </div>
+                </div>
+                <h1 class="hero-title">Library Management System</h1>
+                <div class="hero-divider"></div>
+                <p class="hero-subtitle">Manage your library's books and borrow records efficiently.</p>
+            </div>
+
+            <div class="features-grid">
+                <!-- Manage Books Card -->
+                <div class="feature-card animate-slide-up" style="animation-delay: 0.1s;">
+                    <div class="card-icon-container bg-green-light">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            class="card-icon font-green">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="card-title">Books</h2>
+                    <p class="card-desc">View, add, edit, and manage the library's book collection.</p>
+                    <button class="card-action-btn font-green" id="home-manage-books">
+                        <span>Manage Books</span>
+                        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Manage Records Card -->
+                <div class="feature-card animate-slide-up" style="animation-delay: 0.2s;">
+                    <div class="card-icon-container bg-green-light">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            class="card-icon font-green">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                    </div>
+                    <h2 class="card-title">Borrow Records</h2>
+                    <p class="card-desc">Track book borrowing and return transactions.</p>
+                    <button class="card-action-btn font-green" id="home-manage-records">
+                        <span>Manage Records</span>
+                        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Footer Highlights -->
+            <div class="highlights-container animate-slide-up" style="animation-delay: 0.3s;">
+                <div class="highlight-item">
+                    <div class="highlight-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </div>
+                    <div class="highlight-text">
+                        <strong>Secure</strong>
+                        <span>Your data is safe with us.</span>
+                    </div>
+                </div>
+                <div class="highlight-divider"></div>
+                <div class="highlight-item">
+                    <div class="highlight-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <div class="highlight-text">
+                        <strong>Efficient</strong>
+                        <span>Save time with smart automation.</span>
+                    </div>
+                </div>
+                <div class="highlight-divider"></div>
+                <div class="highlight-item">
+                    <div class="highlight-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10"></line>
+                            <line x1="12" y1="20" x2="12" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="14"></line>
+                        </svg>
+                    </div>
+                    <div class="highlight-text">
+                        <strong>Reliable</strong>
+                        <span>Accurate records, always.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             BOOKS VIEW
+             ========================================================================= -->
+        <section id="view-books" class="view-section">
+            <div class="section-header">
+                <div>
+                    <h1 class="section-title">Books</h1>
+                    <p class="section-subtitle">The full library collection.</p>
+                </div>
+                <div class="section-actions">
+                    <!-- Search Bar -->
+                    <div class="search-input-wrapper">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" id="books-search" placeholder="Search by title, author, subject...">
+                    </div>
+                    <button class="primary-btn" id="btn-add-book" style="display: none;">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        <span>Add Book</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Books Table -->
+            <div class="table-container">
+                <table class="data-table" id="books-table">
+                    <thead>
+                        <tr>
+                            <th>TITLE</th>
+                            <th>AUTHOR</th>
+                            <th>GENRE</th>
+                            <th>COPIES</th>
+                            <th>STATUS</th>
+                            <th class="align-right">ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody id="books-table-body">
+                        <!-- Filled by JS -->
+                    </tbody>
+                </table>
+                <div id="books-empty-state" class="empty-state" style="display: none;">
+                    <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="8" y1="12" x2="16" y2="12"></line>
+                    </svg>
+                    <p>No books found matching the search criteria.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             BORROW RECORDS VIEW
+             ========================================================================= -->
+        <section id="view-borrow" class="view-section">
+            <div class="section-header">
+                <div>
+                    <h1 class="section-title">Borrow Records</h1>
+                    <p class="section-subtitle">Loans currently open and closed.</p>
+                </div>
+                <button class="primary-btn" id="btn-new-record">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>New Record</span>
+                </button>
+            </div>
+
+            <!-- Borrow Records Table -->
+            <div class="table-container">
+                <table class="data-table" id="records-table">
+                    <thead>
+                        <tr>
+                            <th>BOOK</th>
+                            <th>BORROWER</th>
+                            <th>BORROW DATE</th>
+                            <th>RETURN DATE</th>
+                            <th>STATUS</th>
+                            <th class="align-right">ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody id="records-table-body">
+                        <!-- Filled by JS -->
+                    </tbody>
+                </table>
+                <div id="records-empty-state" class="empty-state" style="display: none;">
+                    <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                    </svg>
+                    <p>No borrow records found.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             REPORTS / DASHBOARD VIEW (Librarian only)
+             ========================================================================= -->
+        <section id="view-reports" class="view-section">
+            <div class="section-header">
+                <div>
+                    <h1 class="section-title">Library Reports</h1>
+                    <p class="section-subtitle">Realtime metrics and financial status.</p>
+                </div>
+                <div class="section-actions">
+                    <button class="primary-btn" id="btn-add-member">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="8.5" cy="7" r="4"></circle>
+                            <line x1="20" y1="8" x2="20" y2="14"></line>
+                            <line x1="23" y1="11" x2="17" y2="11"></line>
+                        </svg>
+                        <span>Add New Member</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-meta">
+                        <span class="stat-label">Total Book Catalog</span>
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-value" id="stat-total-books">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-meta">
+                        <span class="stat-label">Currently Borrowed</span>
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="8.5" cy="7" r="4"></circle>
+                            <polyline points="17 11 19 13 23 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-value" id="stat-borrowed-books">0</div>
+                </div>
+
+                <div class="stat-card border-warning">
+                    <div class="stat-meta">
+                        <span class="stat-label">Overdue Loans</span>
+                        <svg class="stat-icon color-warning" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                    </div>
+                    <div class="stat-value color-warning" id="stat-overdue-books">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-meta">
+                        <span class="stat-label">Total Library Members</span>
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-value" id="stat-total-users">0</div>
+                </div>
+
+                <div class="stat-card border-danger">
+                    <div class="stat-meta">
+                        <span class="stat-label">Unpaid Fines Due</span>
+                        <svg class="stat-icon color-danger" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="12" y1="1" x2="12" y2="23"></line>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-value color-danger" id="stat-unpaid-fines">₹0.00</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-meta">
+                        <span class="stat-label">Total Fine Accrued</span>
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 8v8"></path>
+                            <path d="M8 12h8"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-value" id="stat-total-fines">₹0.00</div>
+                </div>
+            </div>
+
+            <!-- Users Management Panel for Librarians -->
+            <div class="users-management-panel">
+                <h2 class="sub-section-title">Library Members Verification Status</h2>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>NAME</th>
+                                <th>USERNAME</th>
+                                <th>EMAIL</th>
+                                <th>PHONE</th>
+                                <th>ROLE</th>
+                                <th>STATUS</th>
+                                <th class="align-right">ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                            <!-- Filled by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             ABOUT VIEW
+             ========================================================================= -->
+        <section id="view-about" class="view-section">
+            <div class="about-card animate-slide-up">
+                <h1 class="about-title">About Library Management System</h1>
+                <div class="hero-divider"></div>
+                <p>This is a production-grade library automation platform designed for managing book catalogs,
+                    reservation holds, checkouts, and overdue fines.</p>
+
+                <h3>Key Features:</h3>
+                <ul>
+                    <li>Role-Based Access Control (Librarians vs. Customers)</li>
+                    <li>Dynamic catalog searching with live status indicators</li>
+                    <li>Real-time automated fine accumulation (₹10.00/day overdue)</li>
+                    <li>Automatic hold/reservation queues when books are out of stock</li>
+                    <li>Integrated real-time notification warnings for members</li>
+                    <li>Librarian reports dashboard with complete stats and user verification</li>
+                </ul>
+
+                <h3>Tech Stack & Reference:</h3>
+                <p>Built with a high-performance <strong>FastAPI</strong> backend communicating with an underlying
+                    relational database. For production, refer to <a
+                        href="file:///d:/project/library%20management%20system/supabase_schema.sql"
+                        target="_blank">supabase_schema.sql</a> to instantiate the production Supabase PostgreSQL
+                    tables.</p>
+
+                <p class="copyright-note">© 2026 Library Management System. All rights reserved.</p>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             LOGIN VIEW
+             ========================================================================= -->
+        <section id="view-login" class="view-section">
+            <div class="auth-card-container">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-role="customer">Member Login</button>
+                    <button class="auth-tab" data-role="librarian">Librarian Login</button>
+                </div>
+                <div class="auth-body">
+                    <h2 class="auth-title" id="auth-title-text">Member Authentication</h2>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-username">Username or Email</label>
+                            <input type="text" id="login-username" required placeholder="Enter your username or email">
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" required placeholder="Enter password">
+                        </div>
+                        <button type="submit" class="auth-submit-btn">Login</button>
+                    </form>
+                    <div class="auth-footer">
+                        <span id="register-prompt">Don't have an account? <a href="#" id="link-show-register">Register
+                                as Member</a></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             REGISTER VIEW
+             ========================================================================= -->
+        <section id="view-register" class="view-section">
+            <div class="auth-card-container width-large">
+                <div class="auth-body">
+                    <h2 class="auth-title">Create Member Account</h2>
+                    <form id="register-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="reg-fullname">Full Name</label>
+                                <input type="text" id="reg-fullname" required placeholder="e.g. Aditi Sharma">
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-phone">Phone Number</label>
+                                <input type="text" id="reg-phone" placeholder="e.g. 9876543210">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="reg-username">Username</label>
+                                <input type="text" id="reg-username" required placeholder="e.g. aditi_sharma">
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-email">Email Address</label>
+                                <input type="email" id="reg-email" required placeholder="e.g. aditi@email.com">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-password">Password</label>
+                            <input type="password" id="reg-password" required placeholder="Choose a secure password">
+                        </div>
+                        <button type="submit" class="auth-submit-btn">Create Account</button>
+                    </form>
+                    <div class="auth-footer">
+                        <span>Already have an account? <a href="#" id="link-show-login">Back to Login</a></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================================
+         FOOTER BAR
+         ========================================================================= -->
+    <footer class="app-footer">
+        <p>© 2026 Library Management System. All rights reserved.</p>
+    </footer>
+
+    <!-- =========================================================================
+         MODALS (Add/Edit Book, Checkout, Notifications)
+         ========================================================================= -->
+
+    <!-- 1. Add / Edit Book Modal -->
+    <div class="modal-overlay" id="modal-book">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 class="modal-title" id="book-modal-title">Add New Book</h3>
+                <button class="modal-close-btn">&times;</button>
+            </div>
+            <form id="book-form">
+                <input type="hidden" id="book-id">
+                <div class="form-group">
+                    <label for="book-title">Title</label>
+                    <input type="text" id="book-title" required placeholder="e.g. The Alchemist">
+                </div>
+                <div class="form-group">
+                    <label for="book-author">Author</label>
+                    <input type="text" id="book-author" required placeholder="e.g. Paulo Coelho">
+                </div>
+                <div class="form-group">
+                    <label for="book-subject">Genre / Subject</label>
+                    <input type="text" id="book-subject" required placeholder="e.g. Fiction, Technology, History">
+                </div>
+                <div class="form-group">
+                    <label for="book-copies">Total Copies</label>
+                    <input type="number" id="book-copies" required min="0" value="1">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="secondary-btn btn-close-modal">Cancel</button>
+                    <button type="submit" class="primary-btn">Save Book</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Create Borrow Record Modal (Librarian side Checkout) -->
+    <div class="modal-overlay" id="modal-borrow">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 class="modal-title">New Borrow Transaction</h3>
+                <button class="modal-close-btn">&times;</button>
+            </div>
+            <form id="borrow-form">
+                <div class="form-group">
+                    <label for="borrow-book-id">Select Book</label>
+                    <select id="borrow-book-id" required>
+                        <!-- Loaded dynamically -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="borrow-user-id">Select Member</label>
+                    <select id="borrow-user-id" required>
+                        <!-- Loaded dynamically -->
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="secondary-btn btn-close-modal">Cancel</button>
+                    <button type="submit" class="primary-btn">Issue Book</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Notifications Panel Modal -->
+    <div class="modal-overlay" id="modal-notifications">
+        <div class="modal-card width-large">
+            <div class="modal-header">
+                <h3 class="modal-title">Your Alerts & Notifications</h3>
+                <button class="modal-close-btn">&times;</button>
+            </div>
+            <div class="notifications-panel-list" id="notif-panel-list">
+                <!-- Filled dynamically -->
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn btn-close-modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Add New Member Modal (Librarian Only) -->
+    <div class="modal-overlay" id="modal-add-member">
+        <div class="modal-card width-large">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New Library Member</h3>
+                <button class="modal-close-btn">&times;</button>
+            </div>
+            <form id="add-member-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="member-fullname">Full Name</label>
+                        <input type="text" id="member-fullname" required placeholder="e.g. Riya Sharma">
+                    </div>
+                    <div class="form-group">
+                        <label for="member-phone">Phone Number</label>
+                        <input type="text" id="member-phone" placeholder="e.g. 9876543210">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="member-username">Username</label>
+                        <input type="text" id="member-username" required placeholder="e.g. riya_sharma">
+                    </div>
+                    <div class="form-group">
+                        <label for="member-email">Email Address</label>
+                        <input type="email" id="member-email" required placeholder="e.g. riya@email.com">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="member-password">Password</label>
+                        <input type="password" id="member-password" required placeholder="Set a secure password">
+                    </div>
+                    <div class="form-group">
+                        <label for="member-role">Role</label>
+                        <select id="member-role">
+                            <option value="customer">Member (Customer)</option>
+                            <option value="librarian">Librarian</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="secondary-btn btn-close-modal">Cancel</button>
+                    <button type="submit" class="primary-btn">Create Member</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Client Script -->
+    <script src="app.js"></script>
+</body>
+
+</html>
