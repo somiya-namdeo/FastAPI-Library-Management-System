@@ -20,6 +20,34 @@
 
 ---
 
+## Application Screenshots
+
+<details>
+<summary><b>Click to expand screenshots</b></summary>
+
+### Authentication
+![Librarian Login](screenshots/lib-login.jpg)
+![Member Login](screenshots/member-login.jpg)
+
+### Dashboards & Reports
+![Librarian Dashboard](screenshots/dashboard.jpg)
+![System Reports](screenshots/reports.jpg)
+
+### Catalog & Browsing
+![Book Management (Admin)](screenshots/books-lib.jpg)
+![Book Browsing (Member)](screenshots/books-member.jpeg)
+
+### Borrowing & Transactions
+![Issue & Returns (Admin)](screenshots/lib-borrow-records.jpg)
+![Borrow History (Member)](screenshots/member-borrow-records.jpeg)
+
+### Notifications
+![Alerts & Fine Notifications](screenshots/alerts-notifications.jpg)
+
+</details>
+
+---
+
 ## Features
 
 | Feature | Librarian | Member |

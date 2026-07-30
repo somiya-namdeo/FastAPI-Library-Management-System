@@ -21,6 +21,7 @@ else:
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
 
+
 # Dependency to get db session in FastApi routes
 def get_db():
     db = SessionLocal()
