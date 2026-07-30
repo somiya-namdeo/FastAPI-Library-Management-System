@@ -22,9 +22,6 @@
 
 ## Application Screenshots
 
-<details>
-<summary><b>Click to expand screenshots</b></summary>
-
 ### Authentication
 ![Librarian Login](screenshots/lib-login.jpg)
 ![Member Login](screenshots/member-login.jpg)
@@ -43,8 +40,6 @@
 
 ### Notifications
 ![Alerts & Fine Notifications](screenshots/alerts-notifications.jpg)
-
-</details>
 
 ---
 
